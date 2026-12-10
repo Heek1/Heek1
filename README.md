@@ -166,6 +166,6 @@ Cisco Networking Academy — C, C++ and Python Essentials
 ## GitHub activity
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Heek1&show_icons=true&count_private=true&hide_border=false&border_radius=12&bg_color=0b1220&border_color=1e293b&title_color=e2e8f0&text_color=94a3b8&icon_color=60a5fa&hide=issues" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Heek1&layout=compact&langs_count=8&hide_border=false&border_radius=12&bg_color=0b1220&border_color=1e293b&title_color=e2e8f0&text_color=94a3b8" alt="Top languages" />
+  <img height="170" src="https://raw.githubusercontent.com/Heek1/Heek1/stats/stats.svg" alt="GitHub stats" />
+  <img height="170" src="https://raw.githubusercontent.com/Heek1/Heek1/stats/top-langs.svg" alt="Top languages" />
 </p>

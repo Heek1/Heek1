@@ -1,0 +1,56 @@
+# Renders the GitHub activity cards for the README once a day.
+# The public github-readme-stats server is paused, so the cards are built here
+# and kept on the separate `stats` branch: main keeps a clean history.
+name: Stats cards
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-cards
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide=issues&border_radius=12&bg_color=0b1220&border_color=1e293b&title_color=e2e8f0&text_color=94a3b8&icon_color=60a5fa
+          path: cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Top languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&border_radius=12&bg_color=0b1220&border_color=1e293b&title_color=e2e8f0&text_color=94a3b8
+          path: cards/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Publish to the stats branch
+        run: |
+          mv cards "$RUNNER_TEMP/cards"
+          git checkout --orphan stats
+          git rm -rfq .
+          git clean -fdq
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.svg top-langs.svg
+          git commit -qm "Render stats cards"
+          git push -f origin stats
