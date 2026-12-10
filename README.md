@@ -109,6 +109,17 @@ Cisco Networking Academy — C, C++ and Python Essentials
 <table>
   <tr>
     <td width="46%" valign="top">
+      <a href="https://heek1.github.io/pulse/"><img src="https://raw.githubusercontent.com/Heek1/pulse/main/docs/media/live.gif" alt="Pulse Traces page with the live Heartbeat" /></a>
+</td>
+    <td valign="top">
+      <h3><a href="https://github.com/Heek1/pulse">Pulse</a></h3>
+      <p>Open-source observability for LLM apps: every model call and agent step with its cost, latency and errors, live. Budget Guard downgrades or stops calls once a budget is spent, the SDK masks personal data before it leaves the app, and every change lands in a hash-chained audit log.</p>
+      <p><sub><code>ASP.NET Core 10</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Redis Streams</code> <code>SignalR</code> <code>OpenTelemetry</code></sub></p>
+      <p><a href="https://heek1.github.io/pulse/"><b>Live demo</b></a> &nbsp;·&nbsp; <a href="https://github.com/Heek1/pulse">Source</a> &nbsp;·&nbsp; <code>pip install pulse-llm</code></p>
+</td>
+  </tr>
+  <tr>
+    <td width="46%" valign="top">
       <a href="https://github.com/Heek1/prooffit"><img src="https://raw.githubusercontent.com/Heek1/prooffit/main/docs/screenshots/start.png" alt="ProofFit start page" /></a>
 </td>
     <td valign="top">
